@@ -405,7 +405,7 @@
       <button type="submit" class="btn-login" id="loginBtn">دخول</button>
 
       <div class="creds-note">
-        جميع الحقوق محفوظة &copy; <?= date('Y') ?> مدرسة معيذر الابتدائية للبنين
+        جميع الحقوق محفوظة &copy; <?= date('Y') ?> المدرسة الذكية الإلكترونية 
       </div>
     </form>
 
