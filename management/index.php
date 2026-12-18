@@ -14,7 +14,7 @@ include '../includes/header.php';
   <div class="sidebar-logo">
     <div class="logo-icon">📋</div>
     <div>
-      <div class="logo-text">مدرسة معيذر</div>
+      <div class="logo-text">المدرسة الذكية الإلكترونية</div>
       <div class="logo-sub">واجهة الإداري</div>
     </div>
   </div>
