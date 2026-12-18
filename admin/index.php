@@ -25,7 +25,7 @@ include '../includes/header.php';
     <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
     <div class="logo-icon">🏫</div>
     <div>
-      <div class="logo-text">مدرسة معيذر</div>
+      <div class="logo-text">المدرسة الذكية الإلكترونية</div>
       <div class="logo-sub">لوحة المدير</div>
     </div>
   </div>
