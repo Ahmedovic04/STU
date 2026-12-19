@@ -181,7 +181,6 @@ include '../includes/header.php';
               </thead>
               <tbody id="studentsTable"><tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">جاري التحميل...</td></tr></tbody>
             </table>
-          </div>
           <div style="margin-top:20px;display:flex;justify-content:center;gap:10px">
             <button class="btn btn-ghost" id="btnPrevPage" onclick="prevPage()">السابق</button>
             <button class="btn btn-ghost" id="btnNextPage" onclick="nextPage()">التالي</button>
@@ -850,6 +849,7 @@ function showSection(name) {
     document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     document.getElementById('section-' + name).style.display = 'block';
+    window.scrollTo({ top: 0 });
     document.getElementById('sectionTitle').textContent = sectionTitles[name] || 'لوحة التحكم';
     if (name === 'dashboard') loadDashboard();
     if (name === 'classes')   loadClasses();
