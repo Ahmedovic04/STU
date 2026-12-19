@@ -8,16 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #1a3a5c;
-    --primary-light: #1e4976;
-    --accent: #f0a500;
-    --accent-glow: rgba(240,165,0,0.3);
-    --bg-dark: #0d1f33;
+    --primary: #4f46e5;
+    --primary-light: #6366f1;
+    --accent: #06b6d4;
+    --accent-glow: rgba(6,182,212,0.3);
+    --accent-2: #7c3aed;
+    --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #7c3aed 100%);
+    --bg-dark: #171233;
     --bg-card: rgba(255,255,255,0.05);
-    --text-main: #e8f0fe;
-    --text-muted: #8eaac8;
-    --error: #e74c3c;
-    --success: #2ecc71;
+    --text-main: #eef2ff;
+    --text-muted: #a5b4fc;
+    --error: #f43f5e;
+    --success: #10b981;
     --border: rgba(255,255,255,0.1);
   }
 
@@ -47,9 +49,9 @@
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,58,92,0.8) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(240,165,0,0.1) 0%, transparent 50%),
-      linear-gradient(135deg, #0d1f33 0%, #0a1628 50%, #0f2a1a 100%);
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(79,70,229,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(6,182,212,0.1) 0%, transparent 50%),
+      linear-gradient(135deg, #171233 0%, #100d26 50%, #1e1b4b 100%);
     z-index: 0;
   }
 
@@ -62,9 +64,9 @@
     animation: float 8s ease-in-out infinite;
     pointer-events: none;
   }
-  .orb-1 { width: 400px; height: 400px; background: #1a3a5c; top: -100px; right: -100px; animation-delay: 0s; }
-  .orb-2 { width: 300px; height: 300px; background: #f0a500; bottom: -50px; left: -50px; animation-delay: 3s; }
-  .orb-3 { width: 200px; height: 200px; background: #1e7a4e; top: 50%; left: 20%; animation-delay: 6s; }
+  .orb-1 { width: 400px; height: 400px; background: #4f46e5; top: -100px; right: -100px; animation-delay: 0s; }
+  .orb-2 { width: 300px; height: 300px; background: #06b6d4; bottom: -50px; left: -50px; animation-delay: 3s; }
+  .orb-3 { width: 200px; height: 200px; background: #0d9488; top: 50%; left: 20%; animation-delay: 6s; }
 
   @keyframes float {
     0%, 100% { transform: translateY(0) scale(1); }
@@ -101,7 +103,7 @@
   .school-icon {
     width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, var(--accent), #e8940d);
+    background: var(--gradient-brand);
     border-radius: 20px;
     display: flex;
     align-items: center;
@@ -207,7 +209,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #1e7a4e, #155c3b);
+    background: linear-gradient(135deg, #0d9488, #0f766e);
     color: white;
     padding: 16px 32px;
     border-radius: 14px;
@@ -215,7 +217,7 @@
     font-size: 18px;
     font-weight: 700;
     transition: all 0.3s;
-    box-shadow: 0 8px 24px rgba(30,122,78,0.3);
+    box-shadow: 0 8px 24px rgba(13,148,136,0.3);
     border: none;
     cursor: pointer;
     font-family: 'Tajawal', sans-serif;
@@ -225,7 +227,7 @@
 
   .teacher-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(30,122,78,0.4);
+    box-shadow: 0 12px 32px rgba(13,148,136,0.4);
   }
 
   .teacher-note {
@@ -269,18 +271,18 @@
 
   .form-input:focus {
     border-color: var(--accent);
-    background: rgba(240,165,0,0.05);
+    background: rgba(6,182,212,0.05);
     box-shadow: 0 0 0 4px var(--accent-glow);
   }
 
-  .form-input::placeholder { color: rgba(142,170,200,0.4); }
+  .form-input::placeholder { color: rgba(165,180,252,0.4); }
 
   .btn-login {
     width: 100%;
-    background: linear-gradient(135deg, var(--accent), #e8940d);
-    color: #1a1a1a;
+    background: var(--gradient-brand);
+    color: #ffffff;
     border: none;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 16px;
     font-family: 'Tajawal', sans-serif;
     font-size: 18px;
@@ -293,7 +295,7 @@
 
   .btn-login:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(240,165,0,0.4);
+    box-shadow: 0 12px 32px rgba(6,182,212,0.4);
   }
 
   .btn-login:active { transform: translateY(0); }
@@ -309,14 +311,14 @@
   }
 
   .alert.show { display: block; }
-  .alert-error { background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.3); color: #ff7675; }
+  .alert-error { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.3); color: #fb7185; }
 
   /* Default credentials note */
   .creds-note {
     margin-top: 20px;
     padding: 14px;
-    background: rgba(240,165,0,0.08);
-    border: 1px solid rgba(240,165,0,0.2);
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
     border-radius: 10px;
     font-size: 12px;
     color: var(--text-muted);
@@ -342,8 +344,8 @@
     display: inline-block;
     width: 18px;
     height: 18px;
-    border: 3px solid rgba(0,0,0,0.3);
-    border-top-color: #000;
+    border: 3px solid rgba(255,255,255,0.35);
+    border-top-color: #ffffff;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
     margin-right: 10px;

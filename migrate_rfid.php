@@ -70,11 +70,11 @@ if ($isCli) {
 <title>ترقية قاعدة البيانات - ميزة بطاقات RFID</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: 'Tajawal', sans-serif; background: #0f2238; color: #fff; padding: 40px 20px; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-.card { background: #1a3a5c; border-radius: 16px; padding: 35px; max-width: 580px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); }
-h2 { color: #f0a500; margin-top: 0; margin-bottom: 20px; font-size: 24px; text-align: center; }
-.item { background: rgba(255,255,255,0.06); padding: 12px 18px; border-radius: 10px; margin-bottom: 10px; font-size: 15px; border-right: 4px solid #f0a500; }
-.btn { display: inline-block; background: #f0a500; color: #1a3a5c; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; margin-top: 20px; text-align: center; width: 100%; box-sizing: border-box; }
+body { font-family: 'Tajawal', sans-serif; background: #1e1b4b; color: #fff; padding: 40px 20px; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+.card { background: #4f46e5; border-radius: 16px; padding: 35px; max-width: 580px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); }
+h2 { color: #06b6d4; margin-top: 0; margin-bottom: 20px; font-size: 24px; text-align: center; }
+.item { background: rgba(255,255,255,0.06); padding: 12px 18px; border-radius: 10px; margin-bottom: 10px; font-size: 15px; border-right: 4px solid #06b6d4; }
+.btn { display: inline-block; background: #06b6d4; color: #4f46e5; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; margin-top: 20px; text-align: center; width: 100%; box-sizing: border-box; }
 </style>
 </head>
 <body>

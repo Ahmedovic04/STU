@@ -43,16 +43,18 @@ if ($code) {
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --primary: #1a3a5c;
-  --accent: #f0a500;
-  --success: #2ecc71;
-  --danger: #e74c3c;
-  --bg: #f0f4f9;
+  --primary: #4f46e5;
+  --accent: #06b6d4;
+  --accent-2: #7c3aed;
+  --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #7c3aed 100%);
+  --success: #10b981;
+  --danger: #f43f5e;
+  --bg: #f4f6ff;
 }
 
 body {
   font-family: 'Tajawal', sans-serif;
-  background: linear-gradient(135deg, #0f2238 0%, #1a3a5c 50%, #0f2238 100%);
+  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 50%, #1e1b4b 100%);
   min-height: 100vh;
   width: 100%;
   margin: 0;
@@ -69,7 +71,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(240,165,0,0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(6,182,212,0.08) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
 }
@@ -102,14 +104,14 @@ body::before {
 .logo {
   width: 70px;
   height: 70px;
-  background: linear-gradient(135deg, var(--accent), #e8940d);
+  background: var(--gradient-brand);
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 34px;
   margin: 0 auto 24px;
-  box-shadow: 0 8px 24px rgba(240,165,0,0.35);
+  box-shadow: 0 8px 24px rgba(6,182,212,0.35);
 }
 
 .site-name {
@@ -128,7 +130,7 @@ body::before {
 .spinner {
   width: 60px;
   height: 60px;
-  border: 5px solid rgba(240,165,0,0.2);
+  border: 5px solid rgba(6,182,212,0.2);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -147,20 +149,20 @@ body::before {
 .success-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  background: linear-gradient(135deg, #10b981, #059669);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 36px;
   margin: 0 auto 24px;
-  box-shadow: 0 8px 30px rgba(46,204,113,0.4);
+  box-shadow: 0 8px 30px rgba(16,185,129,0.4);
   animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
 }
 
 .already-icon {
-  background: linear-gradient(135deg, #f39c12, #e67e22);
-  box-shadow: 0 8px 30px rgba(243,156,18,0.4);
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  box-shadow: 0 8px 30px rgba(245,158,11,0.4);
 }
 
 @keyframes popIn {
@@ -171,14 +173,14 @@ body::before {
 .student-name {
   font-size: 26px;
   font-weight: 900;
-  color: #1a2535;
+  color: #1e293b;
   margin-bottom: 6px;
 }
 
 .student-class {
   display: inline-block;
-  background: rgba(240,165,0,0.12);
-  color: #a87200;
+  background: rgba(6,182,212,0.12);
+  color: #0891b2;
   padding: 6px 18px;
   border-radius: 20px;
   font-size: 15px;
@@ -195,15 +197,15 @@ body::before {
 }
 
 .status-called {
-  background: rgba(46,204,113,0.1);
-  color: #1a8a4a;
-  border: 1px solid rgba(46,204,113,0.3);
+  background: rgba(16,185,129,0.1);
+  color: #059669;
+  border: 1px solid rgba(16,185,129,0.3);
 }
 
 .status-already {
-  background: rgba(243,156,18,0.1);
-  color: #c67f0a;
-  border: 1px solid rgba(243,156,18,0.3);
+  background: rgba(245,158,11,0.1);
+  color: #b45309;
+  border: 1px solid rgba(245,158,11,0.3);
 }
 
 .call-time {
@@ -216,20 +218,20 @@ body::before {
 .error-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 36px;
   margin: 0 auto 24px;
-  box-shadow: 0 8px 30px rgba(231,76,60,0.4);
+  box-shadow: 0 8px 30px rgba(244,63,94,0.4);
 }
 
 .error-title {
   font-size: 22px;
   font-weight: 800;
-  color: #1a2535;
+  color: #1e293b;
   margin-bottom: 10px;
 }
 
@@ -250,9 +252,9 @@ body::before {
   font-size: 15px;
   font-weight: 700;
   transition: all 0.2s;
-  box-shadow: 0 4px 14px rgba(26,58,92,0.3);
+  box-shadow: 0 4px 14px rgba(79,70,229,0.3);
 }
-.btn-home:hover { background: #1e4976; transform: translateY(-2px); }
+.btn-home:hover { background: #6366f1; transform: translateY(-2px); }
 
 .divider {
   width: 50px;
@@ -267,7 +269,7 @@ body::before {
 
 <div class="card">
   <div class="logo">🏫</div>
-  <div class="site-name">مدرسة معيذر الابتدائية للبنين</div>
+  <div class="site-name"><?= htmlspecialchars(SITE_NAME) ?></div>
   <div class="divider"></div>
 
   <?php if ($error): ?>
@@ -291,7 +293,7 @@ body::before {
     <div class="success-icon" id="resultIcon">✅</div>
     <div class="student-name" id="studentName"><?= htmlspecialchars($student['full_name']) ?></div>
     <div class="student-class" id="studentClass">🏛️ الصف: <?= htmlspecialchars($student['class_name']) ?></div>
-    <div class="student-class" id="studentNum" style="background: rgba(26,58,92,0.08); color: var(--primary); margin-right: 8px">🆔 الرقم: <?= htmlspecialchars($student['student_number'] ?? '—') ?></div>
+    <div class="student-class" id="studentNum" style="background: rgba(79,70,229,0.08); color: var(--primary); margin-right: 8px">🆔 الرقم: <?= htmlspecialchars($student['student_number'] ?? '—') ?></div>
     <div class="status-msg status-called" id="statusMsg"></div>
     <div class="call-time" id="callTime"></div>
     <a href="/index.php" class="btn-home">🏠 الصفحة الرئيسية</a>

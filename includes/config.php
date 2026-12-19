@@ -14,7 +14,7 @@ define('DB_PASS', getenv('MYSQLPASSWORD') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_PORT', getenv('MYSQLPORT') ?: '3306');
 
-define('SITE_NAME', 'مدرسة معيذر الابتدائية للبنين');
+define('SITE_NAME', 'المدرسة الذكية الإلكترونية');
 $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || 
              (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 $protocol = $is_https ? 'https://' : 'http://';

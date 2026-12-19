@@ -14,7 +14,7 @@ include '../includes/header.php';
   <div class="sidebar-logo">
     <div class="logo-icon">📋</div>
     <div>
-      <div class="logo-text">المدرسة الذكية الإلكترونية</div>
+      <div class="logo-text"><?= htmlspecialchars(SITE_NAME) ?></div>
       <div class="logo-sub">واجهة الإداري</div>
     </div>
   </div>
@@ -144,7 +144,7 @@ include '../includes/header.php';
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent, rgba(240,165,0,0.05));
+  background: linear-gradient(135deg, transparent, rgba(6,182,212,0.05));
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -152,20 +152,20 @@ include '../includes/header.php';
 .student-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(240,165,0,0.15);
+  box-shadow: 0 8px 24px rgba(6,182,212,0.15);
 }
 
 .student-card:hover::before { opacity: 1; }
 
 .student-card.called {
   border-color: var(--danger);
-  background: linear-gradient(135deg, #fff5f5, #fff);
+  background: linear-gradient(135deg, #fff1f2, #fff);
   cursor: default;
 }
 
 .student-card.called:hover {
   transform: none;
-  box-shadow: 0 4px 12px rgba(231,76,60,0.15);
+  box-shadow: 0 4px 12px rgba(244,63,94,0.15);
 }
 
 .sc-number {
@@ -193,7 +193,7 @@ include '../includes/header.php';
   gap: 5px;
 }
 
-.sc-status.free   { color: #1a8a4a; }
+.sc-status.free   { color: #059669; }
 .sc-status.called { color: var(--danger); }
 
 .sc-meta {
@@ -205,9 +205,9 @@ include '../includes/header.php';
 
 /* Call animation */
 @keyframes callPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(231,76,60,0.4); }
-  70%  { box-shadow: 0 0 0 12px rgba(231,76,60,0); }
-  100% { box-shadow: 0 0 0 0 rgba(231,76,60,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(244,63,94,0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(244,63,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
 }
 
 .student-card.just-called { animation: callPulse 0.6s ease; }

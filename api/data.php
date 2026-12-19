@@ -572,7 +572,7 @@ if ($action === 'get_card_settings') {
                 card_width FLOAT DEFAULT 3.37,
                 card_height FLOAT DEFAULT 2.125,
                 barcode_size INT DEFAULT 80,
-                header_color VARCHAR(20) DEFAULT '#1a3a5c',
+                header_color VARCHAR(20) DEFAULT '#4f46e5',
                 text_color VARCHAR(20) DEFAULT '#1e293b',
                 show_rfid TINYINT(1) DEFAULT 1,
                 show_student_number TINYINT(1) DEFAULT 1,
@@ -582,7 +582,7 @@ if ($action === 'get_card_settings') {
             ) ENGINE=InnoDB
         ");
         // Safe: add columns if missing
-        $cols = ['header_color VARCHAR(20) DEFAULT \'#1a3a5c\'', 'text_color VARCHAR(20) DEFAULT \'#1e293b\'',
+        $cols = ['header_color VARCHAR(20) DEFAULT \'#4f46e5\'', 'text_color VARCHAR(20) DEFAULT \'#1e293b\'',
                  'show_rfid TINYINT(1) DEFAULT 1', 'show_student_number TINYINT(1) DEFAULT 1',
                  'show_qr TINYINT(1) DEFAULT 1', 'school_name VARCHAR(200) DEFAULT \'\'',
                  'school_subtitle VARCHAR(200) DEFAULT \'\'', 'print_mode VARCHAR(20) DEFAULT \'card\''];
@@ -599,12 +599,12 @@ if ($action === 'get_card_settings') {
     
     if (!$settings) {
         $settings = ['font_size'=>11,'card_width'=>3.37,'card_height'=>2.125,'barcode_size'=>80,
-                     'header_color'=>'#1a3a5c','text_color'=>'#1e293b',
+                     'header_color'=>'#4f46e5','text_color'=>'#1e293b',
                      'show_rfid'=>1,'show_student_number'=>1,'show_qr'=>1,
                      'school_name'=>'','school_subtitle'=>'','print_mode'=>'card'];
     }
     // Fill defaults for missing keys
-    $settings['header_color'] = $settings['header_color'] ?? '#1a3a5c';
+    $settings['header_color'] = $settings['header_color'] ?? '#4f46e5';
     $settings['text_color']   = $settings['text_color']   ?? '#1e293b';
     $settings['show_rfid']    = isset($settings['show_rfid'])    ? (int)$settings['show_rfid']    : 1;
     $settings['show_student_number'] = isset($settings['show_student_number']) ? (int)$settings['show_student_number'] : 1;
@@ -623,7 +623,7 @@ if ($action === 'update_card_settings') {
     $cardWidth      = floatval($_POST['card_width'] ?? 3.37);
     $cardHeight     = floatval($_POST['card_height'] ?? 2.125);
     $barcodeSize    = intval($_POST['barcode_size'] ?? 80);
-    $headerColor    = preg_replace('/[^#a-fA-F0-9]/', '', $_POST['header_color'] ?? '#1a3a5c');
+    $headerColor    = preg_replace('/[^#a-fA-F0-9]/', '', $_POST['header_color'] ?? '#4f46e5');
     $textColor      = preg_replace('/[^#a-fA-F0-9]/', '', $_POST['text_color'] ?? '#1e293b');
     $showRfid       = isset($_POST['show_rfid']) ? 1 : 0;
     $showStudentNum = isset($_POST['show_student_number']) ? 1 : 0;

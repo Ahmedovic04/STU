@@ -122,7 +122,7 @@ setInterval(() => { if (selectedClassId) loadStudents(); }, 10000);
 ### تغيير اسم الموقع
 في `includes/config.php`:
 ```php
-define('SITE_NAME', 'نظام استدعاء الطلاب');
+define('SITE_NAME', 'المدرسة الذكية الإلكترونية');
 ```
 
 ---

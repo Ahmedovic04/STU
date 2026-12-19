@@ -25,7 +25,7 @@ include '../includes/header.php';
     <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
     <div class="logo-icon">🏫</div>
     <div>
-      <div class="logo-text">المدرسة الذكية الإلكترونية</div>
+      <div class="logo-text"><?= htmlspecialchars(SITE_NAME) ?></div>
       <div class="logo-sub">لوحة المدير</div>
     </div>
   </div>
@@ -72,14 +72,14 @@ include '../includes/header.php';
     <div id="section-dashboard">
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon" style="background:#e8f0fe">🏛️</div>
+          <div class="stat-icon" style="background:#eef2ff">🏛️</div>
           <div class="stat-info">
             <div class="stat-number"><?= $totalClasses ?></div>
             <div class="stat-label">إجمالي الصفوف</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon" style="background:#e9f7ef">👨‍🎓</div>
+          <div class="stat-icon" style="background:#ecfdf5">👨‍🎓</div>
           <div class="stat-info">
             <div class="stat-number"><?= $totalStudents ?></div>
             <div class="stat-label">إجمالي الطلاب</div>
@@ -263,8 +263,8 @@ include '../includes/header.php';
               <div class="form-group" style="margin:0">
                 <label class="form-label">لون الترويسة والتذييل</label>
                 <div style="display:flex;align-items:center;gap:10px">
-                  <input type="color" id="set-header-color" value="#1a3a5c" style="width:48px;height:40px;border:none;border-radius:8px;cursor:pointer;padding:2px">
-                  <input type="text" id="set-header-color-text" class="form-control" value="#1a3a5c" placeholder="#1a3a5c" style="font-family:monospace" oninput="syncColorFromText('header')">
+                  <input type="color" id="set-header-color" value="#4f46e5" style="width:48px;height:40px;border:none;border-radius:8px;cursor:pointer;padding:2px">
+                  <input type="text" id="set-header-color-text" class="form-control" value="#4f46e5" placeholder="#4f46e5" style="font-family:monospace" oninput="syncColorFromText('header')">
                 </div>
               </div>
               <div class="form-group" style="margin:0">
@@ -352,7 +352,7 @@ include '../includes/header.php';
           </div>
 
           <!-- Live Preview -->
-          <div class="preview-area" style="padding:24px;background:linear-gradient(135deg,#f0f4f9,#e8edf5);border-radius:16px;text-align:center;border:1px solid var(--border)">
+          <div class="preview-area" style="padding:24px;background:linear-gradient(135deg,#f4f6ff,#eef2ff);border-radius:16px;text-align:center;border:1px solid var(--border)">
             <h3 style="margin-bottom:20px;color:var(--primary);font-size:15px">👀 معاينة مباشرة للبطاقة</h3>
             <div id="card-preview-container" style="display:flex;justify-content:center"></div>
             <button class="btn btn-ghost btn-sm" style="margin-top:20px" onclick="updatePreview()">🔄 تحديث المعاينة</button>
@@ -604,7 +604,7 @@ include '../includes/header.php';
         padding: 12px 5px 8px;
         color: #fff;
         font-weight: 900;
-        background: #1a3a5c;
+        background: #4f46e5;
         width: 100%;
     }
     .id-card-body {
@@ -650,7 +650,7 @@ include '../includes/header.php';
         border-radius: 4px;
     }
     .id-card-footer {
-        background: #1a3a5c;
+        background: #4f46e5;
         padding: 8px;
         text-align: center;
         font-size: 8pt;
@@ -676,7 +676,7 @@ let cardSettings = {
     card_width: 3.37,
     card_height: 2.125,
     barcode_size: 80,
-    header_color: '#1a3a5c',
+    header_color: '#4f46e5',
     text_color: '#1e293b',
     show_rfid: 1,
     show_student_number: 1,
@@ -716,7 +716,7 @@ function applySettingsToUI() {
     document.getElementById('set-card-width').value   = cardSettings.card_width;
     document.getElementById('set-card-height').value  = cardSettings.card_height;
     document.getElementById('set-barcode-size').value = cardSettings.barcode_size;
-    const hc = cardSettings.header_color || '#1a3a5c';
+    const hc = cardSettings.header_color || '#4f46e5';
     const tc = cardSettings.text_color   || '#1e293b';
     document.getElementById('set-header-color').value      = hc;
     document.getElementById('set-header-color-text').value = hc;
@@ -790,7 +790,7 @@ function updatePreview() {
         card_width:          parseFloat(document.getElementById('set-card-width').value) || 3.37,
         card_height:         parseFloat(document.getElementById('set-card-height').value)|| 2.125,
         barcode_size:        parseInt(document.getElementById('set-barcode-size').value) || 80,
-        header_color:        document.getElementById('set-header-color').value || '#1a3a5c',
+        header_color:        document.getElementById('set-header-color').value || '#4f46e5',
         text_color:          document.getElementById('set-text-color').value   || '#1e293b',
         show_rfid:           document.getElementById('set-show-rfid').checked           ? 1 : 0,
         show_student_number: document.getElementById('set-show-student-number').checked ? 1 : 0,
@@ -1369,7 +1369,7 @@ async function deleteUser(id, name) {
 
 function createCardHTML(student) {
     const s = cardSettings;
-    const hc  = s.header_color || '#1a3a5c';
+    const hc  = s.header_color || '#4f46e5';
     const tc  = s.text_color   || '#1e293b';
     const sn  = s.school_name  || SITE_NAME;
     const sub = s.school_subtitle || 'نظام الاستدعاء الذكي';
@@ -1588,8 +1588,8 @@ async function generateReport() {
         btnPDF.style.display = 'inline-flex';
         let html = `
             <div id="report-print-content" style="padding:20px; direction:rtl; text-align:right; font-family:'Tajawal', sans-serif; letter-spacing:0;">
-                <div style="text-align:center;margin-bottom:30px;border-bottom:2px solid #1a3a5c;padding-bottom:15px">
-                    <h1 style="color:#1a3a5c;margin-bottom:5px">${SITE_NAME}</h1>
+                <div style="text-align:center;margin-bottom:30px;border-bottom:2px solid #4f46e5;padding-bottom:15px">
+                    <h1 style="color:#4f46e5;margin-bottom:5px">${SITE_NAME}</h1>
                     <h2 style="color:#666">تقرير استدعاءات الطلاب</h2>
                     <p style="color:#888">الفترة من ${from} إلى ${to}</p>
                 </div>
