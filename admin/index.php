@@ -578,6 +578,30 @@ include '../includes/header.php';
   </div>
 </div>
 
+
+<div class="modal-overlay" id="modalEditUser">
+  <div class="modal">
+    <div class="modal-header"><h3>✏️ تعديل مستخدم</h3><button class="modal-close" onclick="closeModal('modalEditUser')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editUserId">
+      <div class="form-group"><label class="form-label">الاسم الكامل *</label><input class="form-control" id="editUserFullName"></div>
+      <div class="form-group"><label class="form-label">اسم المستخدم *</label><input class="form-control" id="editUserUsername" dir="ltr"></div>
+      <div class="form-group"><label class="form-label">كلمة مرور جديدة (اختياري)</label><input type="password" class="form-control" id="editUserPassword" autocomplete="new-password" placeholder="اتركها فارغة للإبقاء على الحالية"></div>
+      <div class="form-group"><label class="form-label">تأكيد كلمة المرور الجديدة</label><input type="password" class="form-control" id="editUserPasswordConfirm" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة"></div>
+      <div class="form-group"><label class="form-label">الدور *</label>
+        <select class="form-control" id="editUserRole">
+          <option value="management">إداري (يستطيع استدعاء الطلاب)</option>
+          <option value="admin">مدير (صلاحيات كاملة)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalEditUser')">إلغاء</button>
+      <button class="btn btn-accent" onclick="saveEditUser()">حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast-container"></div>
 
 <style>
@@ -1344,11 +1368,40 @@ async function bulkImport() {
     if (r.success) { toast(r.message); closeModal('modalBulkImport'); loadInitialData(); } else toast(r.message, 'error');
 }
 
+let usersCache = [];
 async function loadUsers() {
     const r = await apiGet('get_users');
     const tbody = document.getElementById('usersTable');
-    if (!r.data?.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px">لا يوجد مستخدمون</td></tr>'; return; }
-    tbody.innerHTML = r.data.map((u, i) => '<tr><td>' + (i+1) + '</td><td>' + u.full_name + '</td><td>' + u.username + '</td><td>' + (u.role === 'admin' ? 'مدير' : 'إداري') + '</td><td><button class="btn btn-danger btn-sm" onclick="deleteUser(' + u.id + ',\'' + u.full_name + '\')">🗑️</button></td></tr>').join('');
+    usersCache = r.data || [];
+    if (!usersCache.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px">لا يوجد مستخدمون</td></tr>'; return; }
+    tbody.innerHTML = usersCache.map((u, i) => '<tr><td>' + (i+1) + '</td><td>' + u.full_name + '</td><td>' + u.username + '</td><td>' + (u.role === 'admin' ? 'مدير' : 'إداري') + '</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="openEditUser(' + u.id + ')" title="تعديل">✏️ تعديل</button> <button class="btn btn-danger btn-sm" onclick="deleteUser(' + u.id + ',\'' + u.full_name + '\')" title="حذف">🗑️</button></td></tr>').join('');
+}
+
+function openEditUser(id) {
+    const u = usersCache.find(x => x.id == id);
+    if (!u) return;
+    document.getElementById('editUserId').value = u.id;
+    document.getElementById('editUserFullName').value = u.full_name;
+    document.getElementById('editUserUsername').value = u.username;
+    document.getElementById('editUserPassword').value = '';
+    document.getElementById('editUserPasswordConfirm').value = '';
+    document.getElementById('editUserRole').value = u.role;
+    openModal('modalEditUser');
+}
+
+async function saveEditUser() {
+    const password = document.getElementById('editUserPassword').value;
+    const confirmPassword = document.getElementById('editUserPasswordConfirm').value;
+    if (password !== '' && password.length < 8) return toast('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', 'error');
+    if (password !== confirmPassword) return toast('تأكيد كلمة المرور غير مطابق', 'error');
+    const fd = new FormData();
+    fd.append('id', document.getElementById('editUserId').value);
+    fd.append('full_name', document.getElementById('editUserFullName').value.trim());
+    fd.append('username', document.getElementById('editUserUsername').value.trim());
+    fd.append('password', password);
+    fd.append('role', document.getElementById('editUserRole').value);
+    const r = await api('edit_user', 'POST', fd);
+    if (r.success) { toast(r.message); closeModal('modalEditUser'); loadUsers(); } else toast(r.message, 'error');
 }
 
 async function addUser() {

@@ -78,7 +78,7 @@ if ($action === 'get_today_all_calls') {
 if (in_array($action, [
     'add_class','delete_class','rename_class',
     'add_student','delete_student','update_student',
-    'assign_rfid','get_all_students','add_user','delete_user',
+    'assign_rfid','get_all_students','add_user','edit_user','delete_user',
     'get_users','bulk_import_students'
 ])) {
     requireAdmin();
@@ -356,6 +356,59 @@ if ($action === 'add_user') {
     } catch (PDOException $e) {
         jsonResponse(false, 'اسم المستخدم موجود مسبقاً');
     }
+}
+
+
+if ($action === 'edit_user') {
+    $id       = intval($_POST['id'] ?? 0);
+    $username = trim($_POST['username'] ?? '');
+    $fullName = trim($_POST['full_name'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $role     = $_POST['role'] ?? 'management';
+    $current  = currentUser();
+
+    if (!$id || empty($username) || empty($fullName))
+        jsonResponse(false, 'الاسم واسم المستخدم مطلوبان');
+
+    if (!in_array($role, ['admin','management']))
+        jsonResponse(false, 'دور غير صالح');
+
+    if ($id == $current['id'] && $role !== 'admin')
+        jsonResponse(false, 'لا يمكنك تغيير دور حسابك الحالي');
+
+    if ($password !== '' && strlen($password) < 8)
+        jsonResponse(false, 'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل');
+
+    $stmt = $db->prepare("SELECT id FROM users WHERE id = ?");
+    $stmt->execute([$id]);
+    if (!$stmt->fetch())
+        jsonResponse(false, 'المستخدم غير موجود');
+
+    try {
+        if ($password !== '') {
+            $stmt = $db->prepare("
+                UPDATE users SET username = ?, full_name = ?, role = ?, password = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([$username, $fullName, $role,
+                            password_hash($password, PASSWORD_DEFAULT), $id]);
+        } else {
+            $stmt = $db->prepare("
+                UPDATE users SET username = ?, full_name = ?, role = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([$username, $fullName, $role, $id]);
+        }
+    } catch (PDOException $e) {
+        jsonResponse(false, 'اسم المستخدم موجود مسبقاً');
+    }
+
+    if ($id == $current['id']) {
+        $_SESSION['username']  = $username;
+        $_SESSION['full_name'] = $fullName;
+    }
+
+    jsonResponse(true, 'تم تعديل المستخدم');
 }
 
 if ($action === 'change_password') {
