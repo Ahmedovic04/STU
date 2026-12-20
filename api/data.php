@@ -358,6 +358,35 @@ if ($action === 'add_user') {
     }
 }
 
+if ($action === 'change_password') {
+    if (!requireLogin() || empty($_SESSION['user_id']))
+        jsonResponse(false, 'يرجى تسجيل الدخول أولاً');
+
+    $currentPassword = $_POST['current_password'] ?? '';
+    $newPassword     = $_POST['new_password'] ?? '';
+
+    if (strlen($newPassword) < 8)
+        jsonResponse(false, 'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل');
+    if ($newPassword === $currentPassword)
+        jsonResponse(false, 'كلمة المرور الجديدة مطابقة للحالية');
+
+    $stmt = $db->prepare("SELECT password FROM users WHERE id = ?");
+    $stmt->execute([intval($_SESSION['user_id'])]);
+    $row = $stmt->fetch();
+    if (!$row)
+        jsonResponse(false, 'المستخدم غير موجود');
+
+    $isValid = str_starts_with($row['password'], 'PLAIN:')
+        ? hash_equals(substr($row['password'], 6), $currentPassword)
+        : password_verify($currentPassword, $row['password']);
+    if (!$isValid)
+        jsonResponse(false, 'كلمة المرور الحالية غير صحيحة');
+
+    $stmt = $db->prepare("UPDATE users SET password = ? WHERE id = ?");
+    $stmt->execute([password_hash($newPassword, PASSWORD_DEFAULT), intval($_SESSION['user_id'])]);
+    jsonResponse(true, 'تم تغيير كلمة المرور بنجاح');
+}
+
 if ($action === 'delete_user') {
     $id = intval($_POST['id'] ?? 0);
     $current = currentUser();

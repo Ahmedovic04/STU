@@ -283,3 +283,41 @@ function setLoading(btn, loading) {
     btn.disabled = false;
   }
 }
+
+// ---- Change own password ----
+function openChangePassword() {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay open';
+  overlay.innerHTML = `
+    <div class="modal">
+      <div class="modal-header"><h3>🔑 تغيير كلمة المرور</h3><button class="modal-close" id="cp-close">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label">كلمة المرور الحالية *</label><input type="password" class="form-control" id="cp-current" autocomplete="current-password"></div>
+        <div class="form-group"><label class="form-label">كلمة المرور الجديدة * (8 أحرف على الأقل)</label><input type="password" class="form-control" id="cp-new" autocomplete="new-password"></div>
+        <div class="form-group"><label class="form-label">تأكيد كلمة المرور الجديدة *</label><input type="password" class="form-control" id="cp-confirm" autocomplete="new-password"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cp-cancel">إلغاء</button>
+        <button class="btn btn-accent" id="cp-save">حفظ</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  const close = () => overlay.remove();
+  overlay.querySelector('#cp-close').onclick = close;
+  overlay.querySelector('#cp-cancel').onclick = close;
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.querySelector('#cp-current').focus();
+  overlay.querySelector('#cp-save').onclick = async () => {
+    const current = overlay.querySelector('#cp-current').value;
+    const next = overlay.querySelector('#cp-new').value;
+    const confirm = overlay.querySelector('#cp-confirm').value;
+    if (next.length < 8) return toast('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', 'error');
+    if (next !== confirm) return toast('تأكيد كلمة المرور غير مطابق', 'error');
+    const fd = new FormData();
+    fd.append('current_password', current);
+    fd.append('new_password', next);
+    const r = await api('change_password', 'POST', fd);
+    if (r.success) { close(); toast(r.message); }
+    else toast(r.message, 'error');
+  };
+}

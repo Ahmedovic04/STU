@@ -33,6 +33,7 @@ include '../includes/header.php';
         <div class="user-role">إداري</div>
       </div>
     </div>
+    <a href="#" class="btn-logout" style="margin-bottom:8px" onclick="openChangePassword();return false;">🔑 تغيير كلمة المرور</a>
     <a href="../api/auth.php?action=logout" class="btn-logout">🚪 تسجيل الخروج</a>
   </div>
 </aside>
